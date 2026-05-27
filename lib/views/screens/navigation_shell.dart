@@ -167,7 +167,7 @@ class _ComingSoonScreen extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               'Interactive mockup coming soon.',
-              style: GoogleFonts.(
+              style: GoogleFonts.geist(
                 color: const Color(0xFFFAFAFA).withOpacity(0.4),
                 fontSize: 13,
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:task_study_app/views/screens/photo_view_screen.dart';
 import '../../controllers/task_controller.dart';
 import '../widgets/progress_ticks.dart';
 import 'flashcard_screen.dart';
@@ -191,7 +192,8 @@ class DashboardScreen extends StatelessWidget {
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
                       _buildResourceRow(
-                        icon: Icons.layers_outlined,
+                        // icon: Icons.layers_outlined,
+                        imagePath: 'assets/images/my_index_card.png',
                         title: 'My index cards',
                         onTap: () {
                           Navigator.push(
@@ -203,15 +205,27 @@ class DashboardScreen extends StatelessWidget {
                         },
                       ),
                       _buildResourceRow(
-                        icon: Icons.assignment_turned_in_outlined,
+                        imagePath: 'assets/images/completed_exams.png',
                         title: 'Completed exams',
+                         onTap: () {
+                          Navigator.push(
+                            buildContext,
+                            MaterialPageRoute(
+                              builder: (_) => const PhotoViewerPage(),
+                            ),
+                          );
+                        },
                       ),
                       _buildResourceRow(
-                        icon: Icons.fact_check_outlined,
+                        imagePath: 'assets/images/class-test.png',
                         title: 'Class tests',
                       ),
                       _buildResourceRow(
-                        icon: Icons.school_outlined,
+                        imagePath: 'assets/images/schoolwork.png',
+                        title: 'SchoolWork',
+                      ),
+                      _buildResourceRow(
+                        imagePath: 'assets/images/school-profile.png',
                         title: 'School Profile',
                       ),
                     ]),
@@ -285,6 +299,56 @@ class DashboardScreen extends StatelessWidget {
   }
 
   Widget _buildResourceRow({
+    required String imagePath,
+    required String title,
+    VoidCallback? onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 6.0),
+        padding: const EdgeInsets.all(16.0),
+        decoration: BoxDecoration(
+          color: const Color(0xFF10141A),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: const Color(0xFFFAFAFA).withOpacity(0.03),
+            width: 1.0,
+          ),
+        ),
+        child: Row(
+          children: [
+            Image.asset(
+              imagePath,
+              width: 20,
+              height: 20,
+              color: const Color(
+                0xFFFAFAFA,
+              ), // tint if PNG is a silhouette/icon
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                title,
+                style: GoogleFonts.geist(
+                  color: const Color(0xFFFAFAFA),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: const Color(0xFFFAFAFA).withOpacity(0.3),
+              size: 20,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildResourceRow1({
     required IconData icon,
     required String title,
     VoidCallback? onTap,
