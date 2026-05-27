@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -22,7 +24,7 @@ class DashboardScreen extends StatelessWidget {
             return CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
-                SliverToBoxAdapter(
+                /*  SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12.0),
                     child: Center(
@@ -86,6 +88,106 @@ class DashboardScreen extends StatelessWidget {
                                     fontWeight: FontWeight.bold,
                                     color: const Color(0xFFFAFAFA),
                                     letterSpacing: 0.5,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),*/
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12.0),
+                    child: Center(
+                      child: SizedBox(
+                        width: 220,
+                        height: 240,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // ── Teal radial glow behind character ──────────────
+                            Positioned(
+                              top: 20,
+                              child: Container(
+                                width: 160,
+                                height: 160,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(
+                                        0xFF00C9A7,
+                                      ).withOpacity(0.28),
+                                      blurRadius: 70,
+                                      spreadRadius: 20,
+                                    ),
+                                    BoxShadow(
+                                      color: const Color(
+                                        0xFF00C9A7,
+                                      ).withOpacity(0.12),
+                                      blurRadius: 120,
+                                      spreadRadius: 40,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                            // ── Character image ────────────────────────────────
+                            Positioned(
+                              top: 0,
+                              child: Image.asset(
+                                'assets/images/lumio_character.png',
+                                width: 185,
+                                height: 185,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+
+                            // ── Glassmorphism "Lumio" pill ─────────────────────
+                            Positioned(
+                              bottom: 12,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(100),
+                                child: BackdropFilter(
+                                  filter: ImageFilter.blur(
+                                    sigmaX: 12,
+                                    sigmaY: 12,
+                                  ),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 28,
+                                      vertical: 9,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(
+                                        0xFF1A2030,
+                                      ).withOpacity(0.72),
+                                      borderRadius: BorderRadius.circular(100),
+                                      border: Border.all(
+                                        color: Colors.white.withOpacity(0.10),
+                                        width: 1.0,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.30),
+                                          blurRadius: 16,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Text(
+                                      'Lumio',
+                                      style: GoogleFonts.geist(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                        color: const Color(0xFFFAFAFA),
+                                        letterSpacing: 0.6,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -207,7 +309,7 @@ class DashboardScreen extends StatelessWidget {
                       _buildResourceRow(
                         imagePath: 'assets/images/completed_exams.png',
                         title: 'Completed exams',
-                         onTap: () {
+                        onTap: () {
                           Navigator.push(
                             buildContext,
                             MaterialPageRoute(
@@ -326,49 +428,6 @@ class DashboardScreen extends StatelessWidget {
                 0xFFFAFAFA,
               ), // tint if PNG is a silhouette/icon
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: GoogleFonts.geist(
-                  color: const Color(0xFFFAFAFA),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            Icon(
-              Icons.chevron_right_rounded,
-              color: const Color(0xFFFAFAFA).withOpacity(0.3),
-              size: 20,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildResourceRow1({
-    required IconData icon,
-    required String title,
-    VoidCallback? onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 6.0),
-        padding: const EdgeInsets.all(16.0),
-        decoration: BoxDecoration(
-          color: const Color(0xFF10141A),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: const Color(0xFFFAFAFA).withOpacity(0.03),
-            width: 1.0,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: const Color(0xFFFAFAFA), size: 20),
             const SizedBox(width: 16),
             Expanded(
               child: Text(
