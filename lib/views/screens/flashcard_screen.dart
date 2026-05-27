@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class FlashcardScreen extends StatefulWidget {
   const FlashcardScreen({super.key});
@@ -8,17 +9,19 @@ class FlashcardScreen extends StatefulWidget {
   State<FlashcardScreen> createState() => _FlashcardScreenState();
 }
 
-class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProviderStateMixin {
-  // Flashcard items list (12 high-fidelity productivity items)
+class _FlashcardScreenState extends State<FlashcardScreen>
+    with SingleTickerProviderStateMixin {
   final List<Map<String, String>> _flashcards = [
     {
       'question': 'What is the significance of linear equations?',
-      'answer': 'They represent straight lines and model constant rates of change in real-world scenarios.',
+      'answer':
+          'They represent straight lines and model constant rates of change in real-world scenarios.',
       'category': 'Ask',
     },
     {
       'question': 'What does the slope of a line represent?',
-      'answer': 'The rate of change of the dependent variable with respect to the independent variable.',
+      'answer':
+          'The rate of change of the dependent variable with respect to the independent variable.',
       'category': 'Study',
     },
     {
@@ -33,27 +36,32 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
     },
     {
       'question': 'What is a system of linear equations?',
-      'answer': 'A set of two or more linear equations with the same variables.',
+      'answer':
+          'A set of two or more linear equations with the same variables.',
       'category': 'Concept',
     },
     {
       'question': 'What does a parallel system represent?',
-      'answer': 'No solution, since the lines have the same slope but different intercepts.',
+      'answer':
+          'No solution, since the lines have the same slope but different intercepts.',
       'category': 'Theory',
     },
     {
       'question': 'What is the point of intersection?',
-      'answer': 'The coordinate point (x, y) that satisfies all equations in the system.',
+      'answer':
+          'The coordinate point (x, y) that satisfies all equations in the system.',
       'category': 'Ask',
     },
     {
       'question': 'What is a constant rate of change?',
-      'answer': 'A ratio that compares equal changes in dependent and independent variables.',
+      'answer':
+          'A ratio that compares equal changes in dependent and independent variables.',
       'category': 'Study',
     },
     {
       'question': 'How do you graph a linear equation?',
-      'answer': 'Plot the y-intercept first, then use the slope to find another point.',
+      'answer':
+          'Plot the y-intercept first, then use the slope to find another point.',
       'category': 'Method',
     },
     {
@@ -63,29 +71,25 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
     },
     {
       'question': 'When is a slope considered undefined?',
-      'answer': 'When the line is perfectly vertical, resulting in division by zero.',
+      'answer':
+          'When the line is perfectly vertical, resulting in division by zero.',
       'category': 'Concept',
     },
     {
       'question': 'What is a zero slope?',
-      'answer': 'A perfectly horizontal line, where y is constant and does not change.',
+      'answer':
+          'A perfectly horizontal line, where y is constant and does not change.',
       'category': 'Theory',
     },
   ];
 
   int _currentIndex = 0;
   bool _isFlipped = false;
-
-  // Pile counts (Red, Yellow, Green)
   int _redCount = 0;
   int _yellowCount = 0;
   int _greenCount = 0;
-
-  // Swipe / Drag gesture offsets
   double _dragX = 0.0;
   double _dragY = 0.0;
-
-  // Controller for flip animation
   late AnimationController _flipController;
 
   @override
@@ -106,11 +110,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
   void _toggleFlip() {
     setState(() {
       _isFlipped = !_isFlipped;
-      if (_isFlipped) {
-        _flipController.forward();
-      } else {
-        _flipController.reverse();
-      }
+      _isFlipped ? _flipController.forward() : _flipController.reverse();
     });
   }
 
@@ -126,7 +126,8 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
 
   void _prevCard() {
     setState(() {
-      _currentIndex = (_currentIndex - 1 + _flashcards.length) % _flashcards.length;
+      _currentIndex =
+          (_currentIndex - 1 + _flashcards.length) % _flashcards.length;
       _isFlipped = false;
       _flipController.reverse();
       _dragX = 0.0;
@@ -136,25 +137,15 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
 
   void _handleDragEnd() {
     if (_dragX < -100) {
-      // Swiped Left: Red Pile ("I don't know it")
-      setState(() {
-        _redCount++;
-      });
+      setState(() => _redCount++);
       _nextCard();
     } else if (_dragX > 100) {
-      // Swiped Right: Green Pile ("I know it")
-      setState(() {
-        _greenCount++;
-      });
+      setState(() => _greenCount++);
       _nextCard();
     } else if (_dragY < -100 && _dragX.abs() < 100) {
-      // Swiped Up: Yellow Pile ("Unsure")
-      setState(() {
-        _yellowCount++;
-      });
+      setState(() => _yellowCount++);
       _nextCard();
     } else {
-      // Snap back to resting state
       setState(() {
         _dragX = 0.0;
         _dragY = 0.0;
@@ -165,22 +156,20 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final activeCard = _flashcards[_currentIndex];
-    final nextIndex = (_currentIndex + 1) % _flashcards.length;
-    final nextCard = _flashcards[nextIndex];
+    final nextCard = _flashcards[(_currentIndex + 1) % _flashcards.length];
 
-    // Determine current gesture classification overlays
-    String swipeOverlayText = 'I don’t know it';
-    Color swipeOverlayColor = const Color(0xD8FF5C5C); // custom-Red-85%
-    Color currentBorderColor = const Color(0x66FF5C5C); // custom-Red-40%
+    String swipeOverlayText = 'I don\'t know it';
+    Color swipeOverlayColor = const Color(0xD8FF5C5C);
+    Color currentBorderColor = const Color(0x66FF5C5C);
 
     if (_dragX > 15) {
       swipeOverlayText = 'I know it';
-      swipeOverlayColor = const Color(0xD84EC485); // custom-Green-85%
-      currentBorderColor = const Color(0x664EC485); // custom-Green-40%
+      swipeOverlayColor = const Color(0xD84EC485);
+      currentBorderColor = const Color(0x664EC485);
     } else if (_dragY < -15 && _dragX.abs() < 15) {
       swipeOverlayText = 'Unsure';
-      swipeOverlayColor = const Color(0xD8FFB02E); // custom-Yellow-85%
-      currentBorderColor = const Color(0x66FFB02E); // custom-Yellow-40%
+      swipeOverlayColor = const Color(0xD8FFB02E);
+      currentBorderColor = const Color(0x66FFB02E);
     }
 
     return Scaffold(
@@ -190,26 +179,27 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
           builder: (context, constraints) {
             final screenWidth = constraints.maxWidth;
             final screenHeight = constraints.maxHeight;
-
-            // Responsive dimensions:
-            final double cardWidth = screenWidth < 375 ? (screenWidth - 32) : 343;
-            // Proportional card height to prevent overlaps on short screen ratios
+            final double cardWidth = screenWidth < 375
+                ? (screenWidth - 32)
+                : 343;
             final double cardHeight = min(540.0, screenHeight - 240.0);
 
-            return Container(
+            return SizedBox(
               width: double.infinity,
               height: double.infinity,
-              color: const Color(0xFF000408),
               child: Stack(
                 alignment: Alignment.topCenter,
                 children: [
-                  // 1. Header controls (Back, 1/12 Indicator, Options)
+                  // Header
                   Positioned(
                     left: 0,
                     right: 0,
                     top: min(24.0, screenHeight * 0.03),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -220,7 +210,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                               width: 44,
                               height: 44,
                               decoration: ShapeDecoration(
-                                color: Colors.white.withValues(alpha: 0.04) /* input */,
+                                color: Colors.white.withOpacity(0.04),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(9999),
                                 ),
@@ -238,10 +228,9 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                             child: Text(
                               '${_currentIndex + 1}/${_flashcards.length}',
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Color(0xFFFAFAFA) /* foreground */,
+                              style: GoogleFonts.geist(
+                                color: const Color(0xFFFAFAFA),
                                 fontSize: 16,
-                                fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.w400,
                                 height: 1.50,
                               ),
@@ -251,7 +240,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                             width: 44,
                             height: 44,
                             decoration: ShapeDecoration(
-                              color: Colors.white.withValues(alpha: 0.04) /* input */,
+                              color: Colors.white.withOpacity(0.04),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(9999),
                               ),
@@ -269,7 +258,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                     ),
                   ),
 
-                  // 2. Navigation progress accent bar
+                  // Progress bar
                   Positioned(
                     left: 16,
                     right: 16,
@@ -278,144 +267,71 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                       height: 4,
                       clipBehavior: Clip.antiAlias,
                       decoration: ShapeDecoration(
-                        color: const Color(0xFF18181B) /* primary-foreground */,
+                        color: const Color(0xFF18181B),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9999),
                         ),
                       ),
                       child: LayoutBuilder(
-                          builder: (context, progressConstraints) {
-                            final progressWidth = progressConstraints.maxWidth;
-                            return Stack(
-                              children: [
-                                Positioned(
-                                  left: 0,
-                                  top: 0,
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 200),
-                                    width: progressWidth * ((_currentIndex + 1) / _flashcards.length),
-                                    height: 16,
-                                    clipBehavior: Clip.antiAlias,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFFA1AD98) /* accent */,
-                                    ),
-                                  ),
+                        builder: (context, progressConstraints) {
+                          return Stack(
+                            children: [
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                width:
+                                    progressConstraints.maxWidth *
+                                    ((_currentIndex + 1) / _flashcards.length),
+                                height: 16,
+                                clipBehavior: Clip.antiAlias,
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFFA1AD98),
                                 ),
-                              ],
-                            );
-                          }
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ),
                   ),
 
-                  // 3. Card Stack + Pile values layer
+                  // Card stack
                   Positioned(
                     left: 0,
                     right: 0,
                     top: min(104.0, screenHeight * 0.13),
-                    bottom: 120, // leave space for bottom action panel
+                    bottom: 120,
                     child: Center(
-                      child: Container(
+                      child: SizedBox(
                         width: cardWidth,
                         child: Stack(
                           clipBehavior: Clip.none,
                           children: [
-                            // Pile counts headers (Red, Yellow, Green)
+                            // Pile count indicators
                             Positioned(
                               left: 0,
                               top: 0,
                               right: 0,
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  // Red indicator
-                                  Container(
-                                    width: 40,
-                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                    decoration: ShapeDecoration(
-                                      color: const Color(0x66FF5C5C) /* custom-Red-40% */,
-                                      shape: RoundedRectangleBorder(
-                                        side: const BorderSide(
-                                          width: 1,
-                                          color: Color(0x66FF5C5C) /* custom-Red-40% */,
-                                        ),
-                                        borderRadius: BorderRadius.circular(9999),
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        '+$_redCount',
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          color: Color(0xFFFAFAFA) /* foreground */,
-                                          fontSize: 14,
-                                          fontFamily: 'Urbanist',
-                                          fontWeight: FontWeight.w500,
-                                          height: 1,
-                                        ),
-                                      ),
-                                    ),
+                                  _buildPileBadge(
+                                    '+$_redCount',
+                                    const Color(0x66FF5C5C),
                                   ),
-                                  // Yellow indicator
-                                  Container(
-                                    width: 40,
-                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                    decoration: ShapeDecoration(
-                                      shape: RoundedRectangleBorder(
-                                        side: const BorderSide(
-                                          width: 1,
-                                          color: Color(0x66FFB02E) /* custom-Yellow-40% */,
-                                        ),
-                                        borderRadius: BorderRadius.circular(9999),
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        '$_yellowCount',
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          color: Color(0xFFFAFAFA) /* foreground */,
-                                          fontSize: 14,
-                                          fontFamily: 'Urbanist',
-                                          fontWeight: FontWeight.w500,
-                                          height: 1,
-                                        ),
-                                      ),
-                                    ),
+                                  _buildPileBadge(
+                                    '$_yellowCount',
+                                    const Color(0x66FFB02E),
                                   ),
-                                  // Green indicator
-                                  Container(
-                                    width: 40,
-                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                                    decoration: ShapeDecoration(
-                                      shape: RoundedRectangleBorder(
-                                        side: const BorderSide(
-                                          width: 1,
-                                          color: Color(0x664EC485) /* custom-green-40% */,
-                                        ),
-                                        borderRadius: BorderRadius.circular(9999),
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        '$_greenCount',
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          color: Color(0xFFFAFAFA) /* foreground */,
-                                          fontSize: 14,
-                                          fontFamily: 'Urbanist',
-                                          fontWeight: FontWeight.w500,
-                                          height: 1,
-                                        ),
-                                      ),
-                                    ),
+                                  _buildPileBadge(
+                                    '$_greenCount',
+                                    const Color(0x664EC485),
                                   ),
                                 ],
                               ),
                             ),
 
-                            // Base Card (Next card centered underneath, straight with zero rotation)
+                            // Back card
                             Positioned(
                               left: 0,
                               right: 0,
@@ -423,13 +339,17 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                               child: Container(
                                 width: cardWidth,
                                 height: cardHeight,
-                                padding: const EdgeInsets.symmetric(horizontal: 32),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 32,
+                                ),
                                 decoration: ShapeDecoration(
-                                  color: Colors.white.withValues(alpha: 0.02) /* input */,
+                                  color: Colors.white.withOpacity(0.02),
                                   shape: RoundedRectangleBorder(
                                     side: BorderSide(
                                       width: 1,
-                                      color: const Color(0xFFFAFAFA).withValues(alpha: 0.08),
+                                      color: const Color(
+                                        0xFFFAFAFA,
+                                      ).withOpacity(0.08),
                                     ),
                                     borderRadius: BorderRadius.circular(16),
                                   ),
@@ -438,10 +358,11 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                   child: Text(
                                     nextCard['question']!,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: const Color(0xFFFAFAFA).withValues(alpha: 0.25) /* foreground */,
+                                    style: GoogleFonts.geist(
+                                      color: const Color(
+                                        0xFFFAFAFA,
+                                      ).withOpacity(0.25),
                                       fontSize: 16,
-                                      fontFamily: 'Urbanist',
                                       fontWeight: FontWeight.w500,
                                       height: 1.40,
                                     ),
@@ -450,7 +371,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                               ),
                             ),
 
-                            // Active Foreground Card (Gesture-controlled, tilted at -0.03 by default when static)
+                            // Active card
                             Positioned(
                               left: _dragX != 0.0 ? _dragX : -2.0,
                               top: _dragY != 0.0 ? 43.58 + _dragY : 43.58,
@@ -462,83 +383,79 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                     _dragY += details.delta.dy;
                                   });
                                 },
-                                onPanEnd: (details) {
-                                  _handleDragEnd();
-                                },
+                                onPanEnd: (_) => _handleDragEnd(),
                                 child: Transform(
                                   transform: Matrix4.identity()
-                                    ..translate(0.0, 0.0)
-                                    ..rotateZ(_dragX != 0.0 ? (-0.03 + (_dragX * -0.0012)) : -0.03),
+                                    ..rotateZ(
+                                      _dragX != 0.0
+                                          ? (-0.03 + (_dragX * -0.0012))
+                                          : -0.03,
+                                    ),
                                   alignment: Alignment.center,
                                   child: AnimatedBuilder(
                                     animation: _flipController,
                                     builder: (context, child) {
-                                      final flipValue = _flipController.value * pi;
+                                      final flipValue =
+                                          _flipController.value * pi;
                                       final showBack = flipValue > pi / 2;
 
                                       return Transform(
                                         transform: Matrix4.identity()
-                                          ..setEntry(3, 2, 0.001) // perspective
+                                          ..setEntry(3, 2, 0.001)
                                           ..rotateY(flipValue),
                                         alignment: Alignment.center,
                                         child: Container(
                                           width: cardWidth,
                                           height: cardHeight,
-                                          padding: const EdgeInsets.symmetric(horizontal: 32),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 32,
+                                          ),
                                           decoration: ShapeDecoration(
-                                            color: Colors.white.withValues(alpha: 0.04) /* input */,
+                                            color: Colors.white.withOpacity(
+                                              0.04,
+                                            ),
                                             shape: RoundedRectangleBorder(
                                               side: BorderSide(
                                                 width: 1,
                                                 color: currentBorderColor,
                                               ),
-                                              borderRadius: BorderRadius.circular(16),
+                                              borderRadius:
+                                                  BorderRadius.circular(16),
                                             ),
                                           ),
                                           child: showBack
                                               ? Transform(
-                                                  transform: Matrix4.identity()..rotateY(pi),
+                                                  transform: Matrix4.identity()
+                                                    ..rotateY(pi),
                                                   alignment: Alignment.center,
                                                   child: Stack(
                                                     children: [
-                                                      // Answer Text
                                                       Center(
                                                         child: Text(
                                                           activeCard['answer']!,
-                                                          textAlign: TextAlign.center,
-                                                          style: const TextStyle(
-                                                            color: Color(0xFFFAFAFA) /* foreground */,
-                                                            fontSize: 20,
-                                                            fontFamily: 'Urbanist',
-                                                            fontWeight: FontWeight.w600,
-                                                            height: 1.40,
-                                                          ),
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style:
+                                                              GoogleFonts.geist(
+                                                                color:
+                                                                    const Color(
+                                                                      0xFFFAFAFA,
+                                                                    ),
+                                                                fontSize: 20,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                height: 1.40,
+                                                              ),
                                                         ),
                                                       ),
-                                                      // Category badge
                                                       Positioned(
                                                         left: 0,
                                                         right: 0,
                                                         top: 24,
                                                         child: Center(
-                                                          child: Container(
-                                                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                                                            decoration: ShapeDecoration(
-                                                              color: Colors.white.withValues(alpha: 0.04) /* input */,
-                                                              shape: RoundedRectangleBorder(
-                                                                borderRadius: BorderRadius.circular(9999),
-                                                              ),
-                                                            ),
-                                                            child: const Text(
-                                                              'Answer',
-                                                              style: TextStyle(
-                                                                color: Color(0xFFFAFAFA) /* foreground */,
-                                                                fontSize: 14,
-                                                                fontFamily: 'Urbanist',
-                                                                fontWeight: FontWeight.w500,
-                                                                height: 1.43,
-                                                              ),
-                                                            ),
+                                                          child: _buildBadge(
+                                                            'Answer',
                                                           ),
                                                         ),
                                                       ),
@@ -547,48 +464,35 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                                 )
                                               : Stack(
                                                   children: [
-                                                    // Question Text
                                                     Center(
                                                       child: Text(
                                                         activeCard['question']!,
-                                                        textAlign: TextAlign.center,
-                                                        style: const TextStyle(
-                                                          color: Color(0xFFFAFAFA) /* foreground */,
-                                                          fontSize: 20,
-                                                          fontFamily: 'Urbanist',
-                                                          fontWeight: FontWeight.w600,
-                                                          height: 1.40,
-                                                        ),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style:
+                                                            GoogleFonts.geist(
+                                                              color:
+                                                                  const Color(
+                                                                    0xFFFAFAFA,
+                                                                  ),
+                                                              fontSize: 20,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              height: 1.40,
+                                                            ),
                                                       ),
                                                     ),
-                                                    // Category badge
                                                     Positioned(
                                                       left: 0,
                                                       right: 0,
                                                       top: 24,
                                                       child: Center(
-                                                        child: Container(
-                                                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                                                          decoration: ShapeDecoration(
-                                                            color: Colors.white.withValues(alpha: 0.04) /* input */,
-                                                            shape: RoundedRectangleBorder(
-                                                              borderRadius: BorderRadius.circular(9999),
-                                                            ),
-                                                          ),
-                                                          child: Text(
-                                                            activeCard['category']!,
-                                                            style: const TextStyle(
-                                                              color: Color(0xFFFAFAFA) /* foreground */,
-                                                              fontSize: 14,
-                                                              fontFamily: 'Urbanist',
-                                                              fontWeight: FontWeight.w500,
-                                                              height: 1.43,
-                                                            ),
-                                                          ),
+                                                        child: _buildBadge(
+                                                          activeCard['category']!,
                                                         ),
                                                       ),
                                                     ),
-                                                    // Swipe helper status text
                                                     Positioned(
                                                       left: 0,
                                                       right: 0,
@@ -596,12 +500,14 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                                       child: Center(
                                                         child: Text(
                                                           swipeOverlayText,
-                                                          textAlign: TextAlign.center,
-                                                          style: TextStyle(
-                                                            color: swipeOverlayColor,
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: GoogleFonts.geist(
+                                                            color:
+                                                                swipeOverlayColor,
                                                             fontSize: 24,
-                                                            fontFamily: 'Urbanist',
-                                                            fontWeight: FontWeight.w600,
+                                                            fontWeight:
+                                                                FontWeight.w600,
                                                             height: 1.33,
                                                           ),
                                                         ),
@@ -622,7 +528,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                     ),
                   ),
 
-                  // 4. Bottom action panel (Tap to flip, Prev / Next button navigation, indicator)
+                  // Bottom panel
                   Positioned(
                     left: 0,
                     right: 0,
@@ -638,17 +544,13 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: double.infinity,
+                          Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                // Prev Button
                                 GestureDetector(
                                   onTap: _prevCard,
                                   child: Opacity(
@@ -657,9 +559,11 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                       width: 44,
                                       height: 44,
                                       decoration: ShapeDecoration(
-                                        color: Colors.white.withValues(alpha: 0.04) /* input */,
+                                        color: Colors.white.withOpacity(0.04),
                                         shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(9999),
+                                          borderRadius: BorderRadius.circular(
+                                            9999,
+                                          ),
                                         ),
                                       ),
                                       child: const Center(
@@ -672,31 +576,32 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                     ),
                                   ),
                                 ),
-                                // Flip Text Button
                                 GestureDetector(
                                   onTap: _toggleFlip,
                                   child: Text(
-                                    _isFlipped ? 'Tap the card to flip to question' : 'Tap the card to flip it',
+                                    _isFlipped
+                                        ? 'Tap the card to flip to question'
+                                        : 'Tap the card to flip it',
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.70) /* muted-foreground */,
+                                    style: GoogleFonts.geist(
+                                      color: Colors.white.withOpacity(0.70),
                                       fontSize: 12,
-                                      fontFamily: 'Urbanist',
                                       fontWeight: FontWeight.w400,
                                       height: 1.33,
                                     ),
                                   ),
                                 ),
-                                // Next Button
                                 GestureDetector(
                                   onTap: _nextCard,
                                   child: Container(
                                     width: 44,
                                     height: 44,
                                     decoration: ShapeDecoration(
-                                      color: Colors.white.withValues(alpha: 0.04) /* input */,
+                                      color: Colors.white.withOpacity(0.04),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(9999),
+                                        borderRadius: BorderRadius.circular(
+                                          9999,
+                                        ),
                                       ),
                                     ),
                                     child: const Center(
@@ -723,9 +628,11 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
                                   child: Container(
                                     height: 5,
                                     decoration: ShapeDecoration(
-                                      color: const Color(0xFFFAFAFA) /* foreground */,
+                                      color: const Color(0xFFFAFAFA),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(100),
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -741,6 +648,53 @@ class _FlashcardScreenState extends State<FlashcardScreen> with SingleTickerProv
               ),
             );
           },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPileBadge(String label, Color borderColor) {
+    return Container(
+      width: 40,
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      decoration: ShapeDecoration(
+        color: borderColor,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(width: 1, color: borderColor),
+          borderRadius: BorderRadius.circular(9999),
+        ),
+      ),
+      child: Center(
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          style: GoogleFonts.geist(
+            color: const Color(0xFFFAFAFA),
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            height: 1,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBadge(String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      decoration: ShapeDecoration(
+        color: Colors.white.withOpacity(0.04),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(9999),
+        ),
+      ),
+      child: Text(
+        label,
+        style: GoogleFonts.geist(
+          color: const Color(0xFFFAFAFA),
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          height: 1.43,
         ),
       ),
     );

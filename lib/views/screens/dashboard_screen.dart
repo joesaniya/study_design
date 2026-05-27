@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/task_controller.dart';
 import '../widgets/progress_ticks.dart';
@@ -10,9 +11,7 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext buildContext) {
     return Scaffold(
-      backgroundColor: const Color(
-        0xFF000408,
-      ), // exact pitch black void background from screenshot
+      backgroundColor: const Color(0xFF000408),
       body: SafeArea(
         bottom: true,
         child: Consumer<TaskController>(
@@ -26,13 +25,12 @@ class DashboardScreen extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12.0),
                     child: Center(
-                      child: Container(
+                      child: SizedBox(
                         width: 220,
                         height: 240,
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            // Glowing background halo behind character
                             Positioned(
                               top: 30,
                               child: Container(
@@ -52,7 +50,6 @@ class DashboardScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            // Custom generated high-fidelity 3D character asset!
                             Positioned(
                               top: 0,
                               child: Image.asset(
@@ -62,7 +59,6 @@ class DashboardScreen extends StatelessWidget {
                                 fit: BoxFit.contain,
                               ),
                             ),
-                            // Floating Glassmorphic "Lumio" label at the bottom of the card
                             Positioned(
                               bottom: 12,
                               child: Container(
@@ -82,13 +78,12 @@ class DashboardScreen extends StatelessWidget {
                                     width: 1.0,
                                   ),
                                 ),
-                                child: const Text(
+                                child: Text(
                                   'Lumio',
-                                  style: TextStyle(
+                                  style: GoogleFonts.geist(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFFFAFAFA),
-                                    fontFamily: 'Urbanist',
+                                    color: const Color(0xFFFAFAFA),
                                     letterSpacing: 0.5,
                                   ),
                                 ),
@@ -101,7 +96,6 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
 
-                // 3. Dynamic Progress Ticks rows (matches overall 71% progress exactly)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -113,35 +107,31 @@ class DashboardScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text(
+                            Text(
                               'Overall Progress',
-                              style: TextStyle(
-                                color: Color(0xFFFAFAFA),
+                              style: GoogleFonts.geist(
+                                color: const Color(0xFFFAFAFA),
                                 fontSize: 14,
-                                fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             Text(
                               '${(pct * 100).toStringAsFixed(0)}%',
-                              style: const TextStyle(
-                                color: Color(0xFFFAFAFA),
+                              style: GoogleFonts.geist(
+                                color: const Color(0xFFFAFAFA),
                                 fontSize: 14,
-                                fontFamily: 'Urbanist',
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 12),
-                        // Dynamic rows of vertical progress tick capsule lines
                         ProgressTicks(progress: pct),
                       ],
                     ),
                   ),
                 ),
 
-                // 4. Quick Action Grid Cards (Flascards & Simulation)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -150,15 +140,14 @@ class DashboardScreen extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        // Left Card: Create flashcards
                         Expanded(
                           child: _buildActionCard(
-                            context: context,
+                            context: buildContext,
                             icon: Icons.auto_stories_outlined,
                             title: 'Create flashcards',
                             onTap: () {
                               Navigator.push(
-                                context,
+                                buildContext,
                                 MaterialPageRoute(
                                   builder: (_) => const FlashcardScreen(),
                                 ),
@@ -167,10 +156,9 @@ class DashboardScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        // Right Card: Exam simulation
                         Expanded(
                           child: _buildActionCard(
-                            context: context,
+                            context: buildContext,
                             icon: Icons.edit_note_rounded,
                             title: 'Exam simulation',
                           ),
@@ -180,23 +168,20 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
 
-                // 5. Learning Resources Section Header
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.only(left: 24.0, bottom: 12.0),
                     child: Text(
                       'Learning Resources',
-                      style: TextStyle(
+                      style: GoogleFonts.geist(
                         color: const Color(0xFFFAFAFA).withOpacity(0.4),
                         fontSize: 13,
-                        fontFamily: 'Urbanist',
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
 
-                // 6. Learning Resources list items (dynamic checklist of custom enums / tasks)
                 SliverPadding(
                   padding: const EdgeInsets.only(
                     left: 24.0,
@@ -210,7 +195,7 @@ class DashboardScreen extends StatelessWidget {
                         title: 'My index cards',
                         onTap: () {
                           Navigator.push(
-                            context,
+                            buildContext,
                             MaterialPageRoute(
                               builder: (_) => const FlashcardScreen(),
                             ),
@@ -240,7 +225,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // Helper builder for Action Grid Cards
   Widget _buildActionCard({
     required BuildContext context,
     required IconData icon,
@@ -252,10 +236,10 @@ class DashboardScreen extends StatelessWidget {
       child: Container(
         height: 120,
         decoration: ShapeDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             begin: Alignment(0.00, 0.00),
             end: Alignment(1.00, 1.00),
-            colors: [const Color(0x19A1AD98), const Color(0x42A1AD98)],
+            colors: [Color(0x19A1AD98), Color(0x42A1AD98)],
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -270,7 +254,6 @@ class DashboardScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Circular backing for the card icon
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
@@ -279,7 +262,6 @@ class DashboardScreen extends StatelessWidget {
                   ),
                   child: Icon(icon, color: const Color(0xFFFAFAFA), size: 20),
                 ),
-                // Top-right diagonal shortcut arrow
                 Icon(
                   Icons.north_east_rounded,
                   color: const Color(0xFFFAFAFA).withOpacity(0.4),
@@ -289,10 +271,9 @@ class DashboardScreen extends StatelessWidget {
             ),
             Text(
               title,
-              style: const TextStyle(
-                color: Color(0xFFFAFAFA),
+              style: GoogleFonts.geist(
+                color: const Color(0xFFFAFAFA),
                 fontSize: 14,
-                fontFamily: 'Urbanist',
                 fontWeight: FontWeight.bold,
                 letterSpacing: -0.2,
               ),
@@ -303,7 +284,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  // Helper builder for List Rows
   Widget _buildResourceRow({
     required IconData icon,
     required String title,
@@ -329,10 +309,9 @@ class DashboardScreen extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
-                  color: Color(0xFFFAFAFA),
+                style: GoogleFonts.geist(
+                  color: const Color(0xFFFAFAFA),
                   fontSize: 14,
-                  fontFamily: 'Urbanist',
                   fontWeight: FontWeight.w600,
                 ),
               ),

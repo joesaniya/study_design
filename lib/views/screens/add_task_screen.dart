@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/task_controller.dart';
@@ -14,7 +15,7 @@ class AddTaskScreen extends StatefulWidget {
 class _AddTaskScreenState extends State<AddTaskScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
-  
+
   TaskCategory _selectedCategory = TaskCategory.study;
   DateTime _selectedDate = DateTime.now();
 
@@ -46,31 +47,22 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       },
     );
     if (pickedDate != null) {
-      setState(() {
-        _selectedDate = pickedDate;
-      });
+      setState(() => _selectedDate = pickedDate);
     }
   }
 
   void _submitData() {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
-
-    final enteredTitle = _titleController.text;
+    if (!_formKey.currentState!.validate()) return;
 
     final newT = Task(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
-      title: enteredTitle,
+      title: _titleController.text,
       isCompleted: false,
       date: _selectedDate,
       category: _selectedCategory,
     );
 
-    // Save to controller
     Provider.of<TaskController>(context, listen: false).addTask(newT);
-    
-    // Close the sheet
     Navigator.of(context).pop();
   }
 
@@ -78,11 +70,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   Widget build(BuildContext buildContext) {
     final isDark = Theme.of(buildContext).brightness == Brightness.dark;
     final primaryColor = Theme.of(buildContext).primaryColor;
-    
+
     return Container(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(buildContext).viewInsets.bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(buildContext).viewInsets.bottom),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF0C0F15) : Colors.white,
         borderRadius: const BorderRadius.only(
@@ -94,7 +84,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             color: Colors.black.withOpacity(0.15),
             blurRadius: 30,
             offset: const Offset(0, -5),
-          )
+          ),
         ],
       ),
       child: Form(
@@ -107,7 +97,6 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Pull-down handle indicator
                 Center(
                   child: Container(
                     width: 48,
@@ -137,10 +126,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 const SizedBox(height: 18),
 
-                // Title Text Field
                 Text(
                   'TASK NAME',
-                  style: TextStyle(
+                  style: GoogleFonts.geist(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.5,
@@ -151,14 +139,14 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 TextFormField(
                   controller: _titleController,
                   textCapitalization: TextCapitalization.sentences,
-                  style: TextStyle(
+                  style: GoogleFonts.geist(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: isDark ? Colors.white : const Color(0xFF0F172A),
                   ),
                   decoration: InputDecoration(
                     hintText: 'What needs to be done?',
-                    hintStyle: TextStyle(
+                    hintStyle: GoogleFonts.geist(
                       color: isDark ? Colors.white.withOpacity(0.3) : Colors.black.withOpacity(0.3),
                     ),
                     border: OutlineInputBorder(
@@ -175,10 +163,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: primaryColor,
-                        width: 2.0,
-                      ),
+                      borderSide: BorderSide(color: primaryColor, width: 2.0),
                     ),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                     fillColor: isDark ? Colors.white.withOpacity(0.03) : Colors.black.withOpacity(0.02),
@@ -193,7 +178,6 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Date Picker Area
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
@@ -215,7 +199,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                           const SizedBox(width: 12),
                           Text(
                             DateFormat('EEEE, MMM dd').format(_selectedDate),
-                            style: TextStyle(
+                            style: GoogleFonts.geist(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                               color: isDark ? Colors.white : const Color(0xFF0F172A),
@@ -227,7 +211,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                         onPressed: _presentDatePicker,
                         child: Text(
                           'Choose Date',
-                          style: TextStyle(
+                          style: GoogleFonts.geist(
                             fontWeight: FontWeight.w800,
                             color: primaryColor,
                           ),
@@ -238,10 +222,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                // Category Selection Header
                 Text(
                   'SELECT PROJECT / CATEGORY',
-                  style: TextStyle(
+                  style: GoogleFonts.geist(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.5,
@@ -250,7 +233,6 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 const SizedBox(height: 12),
 
-                // Beautiful interactive Category Grid
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -265,17 +247,13 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     final cat = TaskCategory.values[index];
                     final isSelected = _selectedCategory == cat;
                     return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _selectedCategory = cat;
-                        });
-                      },
+                      onTap: () => setState(() => _selectedCategory = cat),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         decoration: BoxDecoration(
-                          color: isSelected 
-                            ? cat.color.withOpacity(0.12)
-                            : (isDark ? Colors.white.withOpacity(0.02) : Colors.black.withOpacity(0.015)),
+                          color: isSelected
+                              ? cat.color.withOpacity(0.12)
+                              : (isDark ? Colors.white.withOpacity(0.02) : Colors.black.withOpacity(0.015)),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isSelected ? cat.color : Colors.transparent,
@@ -287,9 +265,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                           children: [
                             Icon(
                               cat.icon,
-                              color: isSelected 
-                                ? cat.color 
-                                : (isDark ? Colors.white.withOpacity(0.4) : Colors.black.withOpacity(0.4)),
+                              color: isSelected
+                                  ? cat.color
+                                  : (isDark ? Colors.white.withOpacity(0.4) : Colors.black.withOpacity(0.4)),
                               size: 20,
                             ),
                             const SizedBox(height: 6),
@@ -297,12 +275,12 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                               padding: const EdgeInsets.symmetric(horizontal: 4.0),
                               child: Text(
                                 cat.displayName,
-                                style: TextStyle(
+                                style: GoogleFonts.geist(
                                   fontSize: 9,
                                   fontWeight: isSelected ? FontWeight.w900 : FontWeight.bold,
-                                  color: isSelected 
-                                    ? (isDark ? Colors.white : cat.color) 
-                                    : (isDark ? Colors.white.withOpacity(0.5) : Colors.black.withOpacity(0.5)),
+                                  color: isSelected
+                                      ? (isDark ? Colors.white : cat.color)
+                                      : (isDark ? Colors.white.withOpacity(0.5) : Colors.black.withOpacity(0.5)),
                                 ),
                                 textAlign: TextAlign.center,
                                 maxLines: 1,
@@ -317,22 +295,19 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 const SizedBox(height: 36),
 
-                // Premium Action Submit Button
                 SizedBox(
                   width: double.infinity,
                   height: 56,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
-                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       elevation: 4,
                     ),
                     onPressed: _submitData,
                     child: Text(
                       'Create Task',
-                      style: TextStyle(
+                      style: GoogleFonts.geist(
                         color: isDark ? const Color(0xFF000408) : Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
